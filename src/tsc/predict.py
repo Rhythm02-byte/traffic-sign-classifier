@@ -14,6 +14,7 @@ import torch
 from PIL import Image
 from torchvision import transforms
 
+from tsc.classes import CLASS_NAMES
 from tsc.data import IMG_SIZE
 from tsc.models import SmallCNN
 from tsc.train import get_device, normalize
@@ -65,7 +66,7 @@ def main():
     for path in args.images:
         print(path)
         for class_id, p in predict_image(model, preprocess, path, device, args.top):
-            print(f"  class {class_id:2d}: {p * 100:5.1f}%")
+            print(f"  class {class_id:2d}: {p * 100:5.1f}%  {CLASS_NAMES[class_id]}")
 
 
 if __name__ == "__main__":
