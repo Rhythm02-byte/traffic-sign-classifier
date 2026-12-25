@@ -142,3 +142,7 @@ outputs/           results (CSV, plots); checkpoints are kept local
 - **Unequal training budgets.** The baseline trained for 10 epochs. The ResNet runs trained for 5 frozen epochs, then 5 fine-tuning epochs. The baseline also works at its native 32 px, while the ResNet runs upscale to 128 or 224 px.
 - **Cropped signs only.** The classifier does not locate signs in a larger photo.
 - **Not bit-for-bit reproducible.** MPS training can vary slightly between runs.
+
+## How this was built
+
+Solo project, built with Claude Code. I chose the design, reviewed the code and ran the tests.
