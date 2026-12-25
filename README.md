@@ -2,6 +2,8 @@
 
 An image classifier for German traffic signs (GTSRB, 43 classes), built in PyTorch and run on an Apple Silicon Mac (MPS). It compares a small CNN trained from scratch with a pretrained ResNet-18, and tests how accuracy holds up under blur, lighting changes, noise, haze, and rotation.
 
+**Live demo:** https://huggingface.co/spaces/rhythmkaushik/traffic-sign-classifier (runs in your browser; photos are not uploaded)
+
 The best model reaches **98.11%** test accuracy on the official test set. Blur and noise augmentation during training makes it much more robust to noise, where the unaugmented models drop sharply.
 
 ## Results
