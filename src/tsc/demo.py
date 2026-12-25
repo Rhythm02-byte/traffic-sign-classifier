@@ -6,6 +6,7 @@ Then open the local address it prints (http://127.0.0.1:7860 by default).
 """
 import gradio as gr
 
+from tsc.classes import CLASS_NAMES
 from tsc.predict import CHECKPOINTS, load_model, predict_pil
 from tsc.train import get_device
 
@@ -25,7 +26,7 @@ def build_demo(device):
             return None
         model, preprocess = models[model_name]
         top = predict_pil(model, preprocess, image, device, top_k=3)
-        return {f"class {class_id}": p for class_id, p in top}
+        return {CLASS_NAMES[class_id]: p for class_id, p in top}
 
     return gr.Interface(
         fn=classify,
@@ -33,7 +34,7 @@ def build_demo(device):
             gr.Image(type="pil", label="Traffic sign photo"),
             gr.Dropdown(choices=list(CHECKPOINTS), value=DEFAULT_MODEL, label="Model"),
         ],
-        outputs=gr.Label(num_top_classes=3, label="Top guesses (GTSRB class IDs)"),
+        outputs=gr.Label(num_top_classes=3, label="Top guesses"),
         title="Traffic Sign Classifier (GTSRB)",
         description=DESCRIPTION,
     )

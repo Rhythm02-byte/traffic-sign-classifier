@@ -126,8 +126,9 @@ src/tsc/
   robustness.py    corruptions and the robustness test
   predict.py       classify your own cropped sign photos
   prepare_data.py  convert the Kaggle copy of GTSRB into torchvision's layout
+  classes.py       names of the 43 sign classes
   demo.py          Gradio web app for uploading and classifying a sign
-tests/             pytest suite (17 tests)
+tests/             pytest suite (19 tests)
 docs/experiments.md  every run and its settings
 outputs/           results (CSV, plots); checkpoints are kept local
 ```
