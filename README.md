@@ -127,7 +127,7 @@ src/tsc/
   predict.py       classify your own cropped sign photos
   prepare_data.py  convert the Kaggle copy of GTSRB into torchvision's layout
   demo.py          Gradio web app for uploading and classifying a sign
-tests/             pytest suite (14 tests)
+tests/             pytest suite (17 tests)
 docs/experiments.md  every run and its settings
 outputs/           results (CSV, plots); checkpoints are kept local
 ```
